@@ -35,7 +35,7 @@ object PreviewPlan {
         hasIndexHtml: Boolean,
     ): PreviewChoice {
         if (kind == ProjectKind.BACKEND) {
-            return PreviewChoice.Unsupported("Project backend belum bisa dipratinjau. Live Preview untuk backend ada di Fase 7.")
+            return PreviewChoice.Unsupported("Project backend belum bisa dipratinjau. Jalankan backend dari layar Layanan.")
         }
         if (kind == ProjectKind.UNKNOWN) {
             return PreviewChoice.Unsupported("Tidak ada framework yang dikenali, jadi tidak ada yang bisa dipratinjau.")

@@ -29,8 +29,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.webstudio.detection.DetectedProject
 import com.webstudio.detection.ProjectDetector
+import com.webstudio.detection.ProjectKind
 import com.webstudio.env.EnvProfileKind
 import com.webstudio.env.EnvVar
+import com.webstudio.runtime.BackendChoice
 import com.webstudio.runtime.CommandPolicy
 import com.webstudio.runtime.DependencyPlan
 import com.webstudio.runtime.LogEntry
@@ -61,6 +63,8 @@ private data class ProjectRuntime(
     val dir: File,
     val packageManager: String?,
     val hasRequirements: Boolean,
+    val backend: BackendChoice?,
+    val backendInstall: String?,
 )
 
 private data class ConfirmAction(
@@ -93,12 +97,14 @@ fun ServicesScreen(
 ) {
     val scope = rememberCoroutineScope()
     val web = remember(projectId) { RuntimeRegistry.web(projectId) }
+    val api = remember(projectId) { RuntimeRegistry.backend(projectId) }
     val installer = remember(projectId) { RuntimeRegistry.installer(projectId) }
     val logs = remember(projectId) { RuntimeRegistry.logsFor(projectId) }
 
     var info by remember { mutableStateOf<ProjectRuntime?>(null) }
     var runtimes by remember { mutableStateOf<List<RuntimeInfo>>(emptyList()) }
     var command by remember { mutableStateOf("") }
+    var apiCommand by remember { mutableStateOf("") }
     var entries by remember { mutableStateOf<List<LogEntry>>(emptyList()) }
     var error by remember { mutableStateOf<String?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
@@ -128,13 +134,27 @@ fun ServicesScreen(
                 val src = storage.sourceDir(projectId)
                 val report = ProjectDetector().detect(src)
                 val detected: DetectedProject? =
-                    report.projects.firstOrNull { it.packageManager != null } ?: report.projects.firstOrNull()
+                    report.projects.firstOrNull { it.kind == ProjectKind.FRONTEND || it.kind == ProjectKind.FULLSTACK }
+                        ?: report.projects.firstOrNull { it.packageManager != null }
+                        ?: report.projects.firstOrNull()
                 val dir = detected?.let { File(src, it.relativeRoot) }?.takeIf { it.isDirectory } ?: src
-                ProjectRuntime(name, dir, detected?.packageManager, File(dir, "requirements.txt").isFile)
+                val backend = findBackend(src, report)
+                // Dependency backend hanya ditawarkan terpisah jika foldernya berbeda dari frontend.
+                val backendInstall = backend?.takeIf { it.dir.canonicalFile != dir.canonicalFile }?.let { b ->
+                    val pm = report.projects
+                        .firstOrNull { File(src, it.relativeRoot).canonicalFile == b.dir.canonicalFile }?.packageManager
+                    DependencyPlan.commandFor(pm, File(b.dir, "requirements.txt").isFile)
+                }
+                ProjectRuntime(
+                    name, dir, detected?.packageManager, File(dir, "requirements.txt").isFile, backend, backendInstall,
+                )
             }
         }
         loaded
-            .onSuccess { info = it }
+            .onSuccess {
+                info = it
+                apiCommand = it.backend?.command.orEmpty()
+            }
             .onFailure { error = it.message ?: "Gagal memuat project." }
         runtimes = withContext(Dispatchers.IO) {
             RuntimeProbe.probeAll { cmd -> ShellRunner().run(cmd, timeoutMs = 5_000) }
@@ -146,6 +166,7 @@ fun ServicesScreen(
         while (isActive) {
             entries = withContext(Dispatchers.IO) {
                 web.refresh()
+                api.refresh()
                 installer.refresh()
                 logs.snapshot().takeLast(LOG_SHOWN)
             }
@@ -186,9 +207,29 @@ fun ServicesScreen(
         }
     }
 
-    fun requestInstall() {
-        val cmd = installCmd ?: return
-        val dir = cwd ?: return
+    fun requestBackend() {
+        val choice = info?.backend ?: return
+        val cmd = apiCommand.trim()
+        val launch: () -> Unit = {
+            perform("Backend dijalankan.") {
+                val (env, secrets) = devEnv(storage, projectId)
+                api.start(cmd, choice.dir, env, secrets, choice.preferredPort)
+            }
+        }
+        if (CommandPolicy.isRisky(cmd)) {
+            confirm = ConfirmAction(
+                title = "Perintah berisiko",
+                message = "Perintah: $cmd\nPerintah ini bisa menghapus atau mengubah file.",
+                confirmLabel = "Jalankan",
+                onConfirm = launch,
+            )
+        } else {
+            launch()
+        }
+    }
+
+    fun requestInstall(cmd: String?, dir: File?) {
+        if (cmd == null || dir == null) return
         val tool = cmd.substringBefore(' ')
         if (runtimes.firstOrNull { it.tool == tool }?.available != true) {
             error = "$tool tidak ditemukan di perangkat. Instalasi tidak dijalankan."
@@ -264,6 +305,40 @@ fun ServicesScreen(
             }
 
             item {
+                SectionTitle("Backend")
+                WsPanel(modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        val choice = info?.backend
+                        if (choice == null) {
+                            Text("Tidak ada backend yang bisa dijalankan.", color = WsColor.TextSecondary)
+                        } else {
+                            val state = api.state
+                            Text("${choice.label}: ${state.label}", color = statusColor(state))
+                            Text("URL: ${api.port?.let { "http://127.0.0.1:$it" } ?: "-"}", color = WsColor.TextSecondary)
+                            OutlinedTextField(
+                                value = apiCommand,
+                                onValueChange = { apiCommand = it },
+                                singleLine = true,
+                                label = { Text("Perintah backend") },
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                Button(
+                                    enabled = apiCommand.isNotBlank() &&
+                                        (state == ServiceState.STOPPED || state == ServiceState.FAILED),
+                                    onClick = { requestBackend() },
+                                ) { Text("Jalankan backend") }
+                                OutlinedButton(
+                                    enabled = state == ServiceState.STARTING || state == ServiceState.RUNNING,
+                                    onClick = { scope.launch { withContext(Dispatchers.IO) { api.stop() } } },
+                                ) { Text("Hentikan") }
+                            }
+                        }
+                    }
+                }
+            }
+
+            item {
                 SectionTitle("Dependency")
                 WsPanel(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -279,8 +354,14 @@ fun ServicesScreen(
                         OutlinedButton(
                             enabled = installCmd != null && cwd != null && installState != ServiceState.STARTING &&
                                 installState != ServiceState.RUNNING,
-                            onClick = { requestInstall() },
+                            onClick = { requestInstall(installCmd, cwd) },
                         ) { Text("Pasang dependency") }
+                        info?.backendInstall?.let { apiInstall ->
+                            OutlinedButton(
+                                enabled = installState != ServiceState.STARTING && installState != ServiceState.RUNNING,
+                                onClick = { requestInstall(apiInstall, info?.backend?.dir) },
+                            ) { Text("Pasang dependency backend") }
+                        }
                     }
                 }
             }

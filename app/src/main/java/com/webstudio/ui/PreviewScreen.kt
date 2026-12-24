@@ -68,7 +68,7 @@ private data class PreviewProject(
 )
 
 /** Nama script dari package.json. Kalau file-nya rusak, dianggap tidak punya script. */
-private fun readScripts(dir: File): Set<String> = runCatching {
+internal fun readScripts(dir: File): Set<String> = runCatching {
     val pkg = File(dir, "package.json")
     if (!pkg.isFile) return@runCatching emptySet<String>()
     val root = Json.parseToJsonElement(pkg.readText()).jsonObject
