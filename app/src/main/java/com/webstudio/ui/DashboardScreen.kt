@@ -73,8 +73,29 @@ fun DashboardScreen(
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = onOpenProjects) { Text("Open Project") }
-                OutlinedButton(onClick = {}, enabled = false) { Text("Terminal (Fase 5)") }
+                OutlinedButton(onClick = {}, enabled = false) { Text("Terminal (belum tersedia)") }
             }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {}, enabled = false) { Text("Start All") }
+                OutlinedButton(onClick = {}, enabled = false) { Text("Stop All") }
+                OutlinedButton(onClick = {}, enabled = false) { Text("Restart All") }
+            }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = {}, enabled = false) { Text("Export Project") }
+                OutlinedButton(onClick = {}, enabled = false) { Text("Settings") }
+            }
+        }
+        item {
+            Text(
+                "Start All, Stop All, Restart All, Export Project, dan Settings belum tersedia.",
+                style = MaterialTheme.typography.bodySmall,
+                color = WsColor.TextSecondary,
+                modifier = Modifier.padding(top = 4.dp),
+            )
         }
 
         item { SectionTitle("Project terbaru") }
