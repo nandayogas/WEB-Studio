@@ -29,6 +29,17 @@ jobs:
         with:
           gradle-version: '8.7'
 
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Bundle CodeMirror editor
+        working-directory: editor-src
+        run: |
+          npm install
+          npm run build
+
       - name: Show app dependencies
         run: |
           cat app/build.gradle.kts

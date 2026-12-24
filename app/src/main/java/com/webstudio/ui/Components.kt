@@ -64,6 +64,7 @@ fun NameDialog(
     confirmLabel: String,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
+    label: String = "Nama project",
 ) {
     var text by remember { mutableStateOf(initial) }
     AlertDialog(
@@ -74,7 +75,7 @@ fun NameDialog(
                 value = text,
                 onValueChange = { text = it },
                 singleLine = true,
-                label = { Text("Nama project") },
+                label = { Text(label) },
             )
         },
         confirmButton = {

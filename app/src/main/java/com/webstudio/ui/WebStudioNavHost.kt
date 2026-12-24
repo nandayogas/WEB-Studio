@@ -1,5 +1,6 @@
 package com.webstudio.ui
 
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.padding
@@ -21,8 +22,8 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.navArgument
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.webstudio.WebStudioApp
 import com.webstudio.ui.theme.WsColor
 
@@ -36,7 +37,12 @@ private object Routes {
     const val DASHBOARD = "dashboard"
     const val PROJECTS = "projects"
     const val EXPLORER = "explorer/{projectId}"
+    const val EDITOR = "editor/{projectId}?path={path}"
+
     fun explorer(projectId: String) = "explorer/$projectId"
+
+    /** Path file dikodekan agar karakter seperti "/" dan spasi aman di dalam rute. */
+    fun editor(projectId: String, path: String) = "editor/$projectId?path=${Uri.encode(path)}"
 }
 
 @Composable
@@ -110,6 +116,26 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                 ExplorerScreen(
                     projectId = projectId,
                     storage = storage,
+                    onBack = { nav.popBackStack() },
+                    onOpenFile = { path -> nav.navigate(Routes.editor(projectId, path)) },
+                )
+            }
+            composable(
+                Routes.EDITOR,
+                arguments = listOf(
+                    navArgument("projectId") { type = NavType.StringType },
+                    navArgument("path") {
+                        type = NavType.StringType
+                        defaultValue = ""
+                    },
+                ),
+            ) { entry ->
+                val projectId = entry.arguments?.getString("projectId") ?: return@composable
+                val path = entry.arguments?.getString("path").orEmpty()
+                EditorScreen(
+                    projectId = projectId,
+                    storage = storage,
+                    initialPath = path,
                     onBack = { nav.popBackStack() },
                 )
             }
