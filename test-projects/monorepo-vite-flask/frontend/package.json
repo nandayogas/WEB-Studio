@@ -1,0 +1,5 @@
+{
+  "name": "frontend",
+  "private": true,
+  "devDependencies": { "vite": "^5.4.0", "react": "^18.3.1" }
+}

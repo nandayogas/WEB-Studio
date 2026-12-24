@@ -1,0 +1,5 @@
+{
+  "name": "unsupported-lodash",
+  "private": true,
+  "dependencies": { "lodash": "^4.17.21" }
+}

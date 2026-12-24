@@ -38,6 +38,9 @@ private object Routes {
     const val PROJECTS = "projects"
     const val EXPLORER = "explorer/{projectId}"
     const val EDITOR = "editor/{projectId}?path={path}"
+    const val DETECT = "detect/{projectId}"
+
+    fun detect(projectId: String) = "detect/$projectId"
 
     fun explorer(projectId: String) = "explorer/$projectId"
 
@@ -118,6 +121,18 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                     storage = storage,
                     onBack = { nav.popBackStack() },
                     onOpenFile = { path -> nav.navigate(Routes.editor(projectId, path)) },
+                    onDetect = { nav.navigate(Routes.detect(projectId)) },
+                )
+            }
+            composable(
+                Routes.DETECT,
+                arguments = listOf(navArgument("projectId") { type = NavType.StringType }),
+            ) { entry ->
+                val projectId = entry.arguments?.getString("projectId") ?: return@composable
+                DetectionScreen(
+                    projectId = projectId,
+                    storage = storage,
+                    onBack = { nav.popBackStack() },
                 )
             }
             composable(

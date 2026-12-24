@@ -105,12 +105,13 @@ Yang sudah ditulis:
 
 Belum ada:
 - [ ] Verifikasi: unit test `ProjectDetectorTest` lulus di GitHub Actions (kode belum pernah dikompilasi di lingkungan ini)
-- [ ] Verifikasi: hasil deteksi pada project test nyata (HTML statis, Vite+React, Vue+Vite, Next.js, Express, frontend+backend, Firebase Authentication, SQLite). PRD bagian 11 mewajibkan project test ini dan belum ada di repo.
+- [x] Project test di `test-projects/` (HTML statis, Vite+React pnpm, Next.js+Firebase, Express, monorepo frontend+Flask, tidak dikenali) dengan `FixtureProjectsTest`
+- [ ] Verifikasi: `FixtureProjectsTest` lulus di CI. Belum ada project Vue+Vite, SQLite, atau Firebase Authentication nyata.
 - [ ] Deteksi runtime lebih rinci (versi Node, PHP, Python yang dibutuhkan) belum dibaca dari `engines`, `.nvmrc`, `.python-version`, atau `php` di `composer.json` secara terpisah
 - [ ] Aturan Firebase dan Supabase hanya mencatat keberadaan file konfigurasi; isinya belum dianalisis
 - [ ] Pemeriksaan variabel dihitung untuk seluruh source, belum dikaitkan ke project tertentu di monorepo
 - [ ] Hasil deteksi belum disimpan ke `project.json` atau file terpisah
-- [ ] Layar laporan kompatibilitas di UI belum dibuat
+- [x] Layar laporan kompatibilitas di UI (`ui/DetectionScreen.kt`), dibuka lewat tombol "Deteksi" di Explorer. Belum diuji di perangkat.
 
 ## G. Riwayat pengiriman
 
