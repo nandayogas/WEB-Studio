@@ -135,6 +135,9 @@ fun ExplorerScreen(
         ) {
             OutlinedButton(onClick = { creating = NewItemKind.FILE }) { Text("+ File") }
             OutlinedButton(onClick = { creating = NewItemKind.FOLDER }) { Text("+ Folder") }
+            OutlinedButton(onClick = { reloadKey += 1 }) { Text("Muat ulang") }
+            OutlinedButton(onClick = {}, enabled = false) { Text("Expand all (belum tersedia)") }
+            OutlinedButton(onClick = {}, enabled = false) { Text("Collapse all (belum tersedia)") }
             OutlinedButton(onClick = onDetect) { Text("Deteksi") }
             OutlinedButton(onClick = onEnv) { Text("Env") }
             OutlinedButton(onClick = onServices) { Text("Layanan") }
