@@ -138,8 +138,35 @@ Belum ada atau belum terbukti:
 - [x] Jika kunci Keystore hilang, rahasia itu ditandai "tidak bisa dibuka" dan tidak menggagalkan profil. Nilai terenkripsi aslinya dipertahankan saat variabel lain diubah, dan rahasia bisa diisi ulang (`EnvStoreTest`).
 - [x] Parser .env: nilai dalam kutip yang diikuti komentar (`"abc" # catatan`) terbaca benar (`DotEnvTest`)
 
+## H. Fase 5: Runtime Engine (PRD 10, Fase 5)
+
+Kriteria penerimaan Fase 5: "A verified runtime can execute a local development command and its actual process status is displayed."
+
+Yang sudah ditulis:
+- [x] Kontroler proses (`runtime/ServiceController.kt`): start dan stop. Status diturunkan dari proses nyata: STARTING, lalu RUNNING saat port menerima koneksi, STOPPED jika kode keluar 0, FAILED jika tidak.
+- [x] Port (`runtime/PortManager.kt`): alokasi port bebas, variabel `PORT` disuntikkan ke proses, dan cek port aktif.
+- [x] Log (`runtime/LogBuffer.kt`): buffer berukuran tetap dengan waktu, sumber, dan level. Output disensor dengan `EnvMasking` sebelum disimpan.
+- [x] Deteksi runtime (`runtime/RuntimeProbe.kt`): hanya nama dari daftar putih yang diperiksa (node, npm, pnpm, yarn, python3, pip, php, composer).
+- [x] Perintah berisiko perlu konfirmasi (`runtime/CommandPolicy.kt`).
+- [x] Instalasi dependency (`runtime/DependencyPlan.kt`): perintah dari package manager yang terdeteksi. Selalu meminta konfirmasi, dan dibatalkan jika tool-nya tidak ada di perangkat.
+- [x] Env profil Development disuntikkan ke proses. Nilai rahasia disensor di log.
+- [x] Layar Layanan (`ui/ServicesScreen.kt`) dan tombol "Layanan" di Explorer.
+- [x] Unit test: `LogBufferTest`, `PortManagerTest`, `RuntimeProbeTest`, `ServiceControllerTest` (menjalankan proses sungguhan), `CommandPolicyTest`, `DependencyPlanTest`.
+
+Belum ada atau belum terbukti:
+- [ ] Verifikasi CI: kode Fase 5 belum dikompilasi di lingkungan pembuatan (tanpa Kotlin, Gradle, atau Android SDK).
+- [ ] Verifikasi di perangkat: Node dan npm tidak dibundel. Di HP tanpa Termux, runtime biasanya tidak tersedia, dan layar akan menampilkan itu apa adanya. Runtime ARM64 (PRD 5.10) belum diintegrasikan.
+- [ ] Proses anak tidak ikut dihentikan. `sh -c` hanya membunuh proses pembungkus, sehingga `node` yang dilahirkan `npm` bisa tetap hidup. Perlu process group atau pemantauan pohon proses.
+- [ ] Layanan berhenti saat aplikasi masuk background. Foreground Service (PRD 8.3) belum dibuat.
+- [ ] Frontend dan backend belum dipisah menjadi dua layanan. Saat ini satu layanan "web" per project.
+- [ ] Terminal interaktif belum ada: setiap layanan menjalankan satu perintah, tanpa stdin dan tanpa riwayat perintah.
+- [ ] Tombol Terminal di Dashboard masih nonaktif.
+- [ ] Pemisahan env frontend dan backend (PRD 5.6) belum ada: semua variabel Development disuntikkan ke satu proses.
+- [ ] Live Preview (Fase 6) belum ada.
+
 ## G. Riwayat pengiriman
 
+- 2026-12-25 (Fase 5): inti runtime (log, port, probe, kontroler proses), layar Layanan, instalasi dependency dengan konfirmasi, dan unit test. Belum dikompilasi.
 - 2026-12-25 (Fase 4, lanjutan): penanganan kunci Keystore hilang, impor .env lewat file picker, perbaikan parser komentar setelah nilai kutip, dan test baru. Belum dikompilasi.
 - 2026-12-24 (Fase 4): env profil, .env, masking, Environment Assistant, enkripsi Keystore, layar Environment, dan unit test ditulis. Belum dikompilasi.
 - 2026-12-24 (Fase 3, kode): `ProjectDetector` dan unit test ditulis. Belum dikompilasi atau dijalankan. Tidak ada layar UI untuk laporan ini.

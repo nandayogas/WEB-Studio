@@ -102,7 +102,7 @@ fun EnvScreen(
         if (uri != null) {
             perform("Variabel diimpor ke ${kind.label}.") {
                 val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                    ?: error("File .env tidak bisa dibuka.")
+                    ?: throw IllegalStateException("File .env tidak bisa dibuka.")
                 require(bytes.size <= MAX_ENV_FILE_BYTES) { "File .env terlalu besar (maks 256 KB)." }
                 store.importText(projectId, kind, bytes.toString(Charsets.UTF_8))
             }

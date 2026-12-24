@@ -1,6 +1,6 @@
 # WEB STUDIO
 
-Status: **Fase 4 (Environment dan Secret) — kode dan unit test ditulis, belum dikompilasi.** Fase 3 juga belum dikompilasi. Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
+Status: **Fase 5 (Runtime Engine) — kode dan unit test ditulis, belum dikompilasi.** Fase 3 dan 4 juga belum dikompilasi. Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
 
 ## Cara menjalankan
 
@@ -24,6 +24,8 @@ Pada setiap push ke `main`, GitHub Actions (`.github/workflows/build.yml`) menja
 - `storage/ProjectStorage.kt`: buat, daftar, ganti nama, hapus, impor, dan daftar file project.
 - `storage/ProjectFiles.kt`: baca, tulis, buat, ganti nama, hapus, daftar, dan cari file di source (Fase 2).
 - `editor/` dan `editor-src/`: CodeMirror 6 di WebView (Fase 2).
+- `runtime/`: kontroler proses, log, port, probe runtime, kebijakan perintah, dan rencana instalasi dependency (Fase 5).
+- `ui/ServicesScreen.kt`: layar Layanan (Fase 5).
 - `detection/ProjectDetector.kt`: deteksi framework, runtime, package manager, dan referensi environment (Fase 3). Murni JVM.
 
 ## Ikon dan referensi desain

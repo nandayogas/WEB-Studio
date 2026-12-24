@@ -40,8 +40,11 @@ private object Routes {
     const val EDITOR = "editor/{projectId}?path={path}"
     const val DETECT = "detect/{projectId}"
     const val ENV = "env/{projectId}"
+    const val SERVICES = "services/{projectId}"
 
     fun env(projectId: String) = "env/$projectId"
+
+    fun services(projectId: String) = "services/$projectId"
 
     fun detect(projectId: String) = "detect/$projectId"
 
@@ -126,6 +129,7 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                     onOpenFile = { path -> nav.navigate(Routes.editor(projectId, path)) },
                     onDetect = { nav.navigate(Routes.detect(projectId)) },
                     onEnv = { nav.navigate(Routes.env(projectId)) },
+                    onServices = { nav.navigate(Routes.services(projectId)) },
                 )
             }
             composable(
@@ -145,6 +149,17 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
             ) { entry ->
                 val projectId = entry.arguments?.getString("projectId") ?: return@composable
                 EnvScreen(
+                    projectId = projectId,
+                    storage = storage,
+                    onBack = { nav.popBackStack() },
+                )
+            }
+            composable(
+                Routes.SERVICES,
+                arguments = listOf(navArgument("projectId") { type = NavType.StringType }),
+            ) { entry ->
+                val projectId = entry.arguments?.getString("projectId") ?: return@composable
+                ServicesScreen(
                     projectId = projectId,
                     storage = storage,
                     onBack = { nav.popBackStack() },
