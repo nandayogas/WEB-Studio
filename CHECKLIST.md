@@ -113,8 +113,35 @@ Belum ada:
 - [ ] Hasil deteksi belum disimpan ke `project.json` atau file terpisah
 - [x] Layar laporan kompatibilitas di UI (`ui/DetectionScreen.kt`), dibuka lewat tombol "Deteksi" di Explorer. Belum diuji di perangkat.
 
+## F2. Fase 4: Environment dan Secret (PRD 10, Fase 4)
+
+Kriteria penerimaan Fase 4: "A user can configure project variables and verify that secrets are not exposed in frontend bundles or logs."
+
+Yang sudah ditulis:
+- [x] Tiga profil: Development, Testing, Production Preview (`env/EnvModels.kt`)
+- [x] Tambah, ubah, dan hapus variabel per profil (`storage/EnvStore.kt`, `ui/EnvScreen.kt`)
+- [x] Impor dan ekspor format .env (`env/DotEnv.kt`). Ekspor tidak pernah menulis nilai rahasia.
+- [x] Nilai rahasia dienkripsi AES-256-GCM dengan kunci di Android Keystore (`security/AndroidKeystoreCipher.kt`). `env.json` hanya berisi nilai terenkripsi untuk variabel rahasia.
+- [x] Masking di UI: rahasia tersembunyi sampai pengguna menekan "Lihat" (`env/EnvMasking.kt`)
+- [x] Environment Assistant: status terisi atau belum, rahasia atau biasa, dan sumber referensi di kode (`env/EnvAssistant.kt`)
+- [x] Deteksi variabel yang belum dideklarasikan (sudah ada sejak Fase 3, sekarang ditampilkan di layar Environment)
+- [x] Fungsi redaksi untuk log (`EnvMasking.redact`), sebagai fondasi. Belum ada log yang memakainya.
+- [x] Unit test: `DotEnvTest`, `EnvMaskingTest`, `EnvAssistantTest`, `EnvStoreTest` (store memakai cipher tiruan)
+
+Belum ada atau belum terbukti:
+- [ ] Verifikasi: `EnvStoreTest` dan test lain di Fase 4 lulus di CI
+- [ ] Verifikasi di perangkat: enkripsi Keystore benar-benar bekerja (tidak bisa diuji di JVM)
+- [ ] Verifikasi di perangkat: nilai rahasia tidak muncul di log aplikasi (belum ada logging yang diuji)
+- [ ] Verifikasi: nilai rahasia tidak masuk bundle frontend. Ini baru bisa diperiksa setelah injeksi env ke runtime (Fase 5+).
+- [ ] Profil Production Preview belum punya perilaku khusus. Hanya nama dan pemisahan data.
+- [x] Impor .env lewat file picker sistem (tempel teks tetap tersedia). Batas ukuran 256 KB.
+- [x] Jika kunci Keystore hilang, rahasia itu ditandai "tidak bisa dibuka" dan tidak menggagalkan profil. Nilai terenkripsi aslinya dipertahankan saat variabel lain diubah, dan rahasia bisa diisi ulang (`EnvStoreTest`).
+- [x] Parser .env: nilai dalam kutip yang diikuti komentar (`"abc" # catatan`) terbaca benar (`DotEnvTest`)
+
 ## G. Riwayat pengiriman
 
+- 2026-12-25 (Fase 4, lanjutan): penanganan kunci Keystore hilang, impor .env lewat file picker, perbaikan parser komentar setelah nilai kutip, dan test baru. Belum dikompilasi.
+- 2026-12-24 (Fase 4): env profil, .env, masking, Environment Assistant, enkripsi Keystore, layar Environment, dan unit test ditulis. Belum dikompilasi.
 - 2026-12-24 (Fase 3, kode): `ProjectDetector` dan unit test ditulis. Belum dikompilasi atau dijalankan. Tidak ada layar UI untuk laporan ini.
 - 2026-12-24 (checklist): centang Fase 1 dan 2 berdasarkan laporan pengguna. Bukti per item belum dilampirkan.
 - 2026-12-24 (v0.2.1): perbaikan build. Run GitHub Actions v0.2.0 gagal di `:app:compileDebugKotlin` dengan "Unresolved reference 'navArgument'" dan 'type' di `WebStudioNavHost.kt`. Import diganti ke `androidx.navigation.navArgument`.

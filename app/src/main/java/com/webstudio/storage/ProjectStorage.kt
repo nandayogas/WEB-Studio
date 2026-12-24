@@ -77,6 +77,9 @@ class ProjectStorage(
 
     fun sourceDir(id: String): File = File(projectDir(id), SOURCE)
 
+    /** Folder metadata project (project.json, env.json). Dipakai modul lain yang menyimpan data per project. */
+    fun projectDirectory(id: String): File = projectDir(id)
+
     /** Total ukuran seluruh file di dalam folder project (termasuk arsip asli dan metadata). */
     fun storageUsage(): Long = projectsDir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
 

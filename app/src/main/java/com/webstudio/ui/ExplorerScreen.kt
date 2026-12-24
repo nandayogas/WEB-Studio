@@ -54,6 +54,7 @@ fun ExplorerScreen(
     onBack: () -> Unit,
     onOpenFile: (String) -> Unit,
     onDetect: () -> Unit,
+    onEnv: () -> Unit,
 ) {
     val files = remember(storage) { ProjectFiles(storage) }
     val scope = rememberCoroutineScope()
@@ -130,6 +131,7 @@ fun ExplorerScreen(
             OutlinedButton(onClick = { creating = NewItemKind.FILE }) { Text("+ File") }
             OutlinedButton(onClick = { creating = NewItemKind.FOLDER }) { Text("+ Folder") }
             OutlinedButton(onClick = onDetect) { Text("Deteksi") }
+            OutlinedButton(onClick = onEnv) { Text("Env") }
         }
 
         message?.let {

@@ -1,6 +1,6 @@
 # WEB STUDIO
 
-Status: **Fase 3 (Project Detection) — kode dan unit test ditulis, belum dikompilasi.** Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
+Status: **Fase 4 (Environment dan Secret) — kode dan unit test ditulis, belum dikompilasi.** Fase 3 juga belum dikompilasi. Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
 
 ## Cara menjalankan
 
