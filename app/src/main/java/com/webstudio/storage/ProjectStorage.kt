@@ -77,9 +77,6 @@ class ProjectStorage(
 
     fun sourceDir(id: String): File = File(projectDir(id), SOURCE)
 
-    /** Total ukuran seluruh file di dalam folder project (termasuk arsip asli dan metadata). */
-    fun storageUsage(): Long = projectsDir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
-
     /**
      * Menyimpan salinan arsip asli lalu mengekstrak isinya ke source.
      * Hanya berhasil untuk project yang source-nya belum berisi file.
