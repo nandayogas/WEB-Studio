@@ -3,7 +3,18 @@ package com.webstudio.ui
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Home
@@ -79,6 +90,39 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
         }
     }
 
+    val drawerState = rememberDrawerState(DrawerValue.Closed)
+    val drawerScope = rememberCoroutineScope()
+    val latestId = state.projects.firstOrNull()?.id
+
+    fun pickFromDrawer(route: String?) {
+        drawerScope.launch { drawerState.close() }
+        if (route != null) goTo(route)
+    }
+
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            ModalDrawerSheet(drawerContainerColor = WsColor.Secondary) {
+                Text(
+                    "WEB STUDIO",
+                    style = MaterialTheme.typography.titleLarge,
+                    color = WsColor.TextPrimary,
+                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+                )
+                DrawerRow("Dashboard") { pickFromDrawer(Routes.DASHBOARD) }
+                DrawerRow("Projects") { pickFromDrawer(Routes.PROJECTS) }
+                // Menu per project dibuka dari project terbaru. Tanpa project, menunya nonaktif.
+                DrawerRow("Editor", enabled = latestId != null) { pickFromDrawer(latestId?.let { Routes.explorer(it) }) }
+                DrawerRow("Environment", enabled = latestId != null) { pickFromDrawer(latestId?.let { Routes.env(it) }) }
+                DrawerRow("Secrets", enabled = latestId != null) { pickFromDrawer(latestId?.let { Routes.env(it) }) }
+                DrawerRow("Database", enabled = latestId != null) { pickFromDrawer(latestId?.let { Routes.database(it) }) }
+                DrawerRow("Dependencies", enabled = latestId != null) { pickFromDrawer(latestId?.let { Routes.detect(it) }) }
+                DrawerRow("Preview", enabled = latestId != null) { pickFromDrawer(latestId?.let { Routes.preview(it) }) }
+                DrawerRow("Terminal (belum tersedia)", enabled = false) {}
+                DrawerRow("Settings (belum tersedia)", enabled = false) {}
+            }
+        },
+    ) {
     Scaffold(
         bottomBar = {
             if (currentRoute == Routes.DASHBOARD || currentRoute == Routes.PROJECTS) {
@@ -111,6 +155,7 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                     onCreate = vm::createProject,
                     onOpenProjects = { goTo(Routes.PROJECTS) },
                     onOpenProject = { nav.navigate(Routes.explorer(it.id)) },
+                    onMenu = { drawerScope.launch { drawerState.open() } },
                 )
             }
             composable(Routes.PROJECTS) {
@@ -215,5 +260,22 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                 )
             }
         }
+    }
+    }
+}
+
+@Composable
+private fun DrawerRow(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(enabled = enabled, onClick = onClick)
+            .padding(horizontal = 20.dp, vertical = 14.dp),
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (enabled) WsColor.TextPrimary else WsColor.TextSecondary,
+        )
     }
 }
