@@ -162,6 +162,14 @@ fun ServicesScreen(
         }
     }
 
+    // Perintah terakhir yang tersimpan di run.json menggantikan nilai default setelah info project dimuat.
+    LaunchedEffect(info) {
+        if (info == null) return@LaunchedEffect
+        val saved = withContext(Dispatchers.IO) { RunConfigStore.load(storage, projectId) }
+        if (saved.frontend.isNotBlank()) command = saved.frontend
+        if (saved.backend.isNotBlank()) apiCommand = saved.backend
+    }
+
     // Status diperbarui dari proses nyata setiap detik. Log yang tampil ikut diperbarui.
     LaunchedEffect(projectId) {
         while (isActive) {
@@ -186,6 +194,47 @@ fun ServicesScreen(
     val installCmd = info?.let { DependencyPlan.commandFor(it.packageManager, it.hasRequirements) }
     val canStart = cwd != null && command.isNotBlank() && (webState == ServiceState.STOPPED || webState == ServiceState.FAILED)
     val canStop = webState == ServiceState.STARTING || webState == ServiceState.RUNNING
+
+    fun runOrchestration(block: () -> String) {
+        scope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching(block) }
+            result
+                .onSuccess {
+                    error = null
+                    message = it
+                }
+                .onFailure {
+                    error = it.message ?: "Operasi gagal."
+                    message = null
+                }
+            tick += 1
+        }
+    }
+
+    fun requestStartAll() {
+        val frontendCmd = command.trim()
+        val backendCmd = apiCommand.trim()
+        val config = RunConfig(frontend = frontendCmd, backend = backendCmd)
+        val dir = cwd
+        val backendChoice = info?.backend
+        val launch: () -> Unit = {
+            runOrchestration {
+                RunConfigStore.save(storage, projectId, config)
+                startAllServices(storage, projectId, dir, backendChoice, config)
+            }
+        }
+        val risky = listOf(frontendCmd, backendCmd).filter { it.isNotBlank() && CommandPolicy.isRisky(it) }
+        if (risky.isNotEmpty()) {
+            confirm = ConfirmAction(
+                title = "Perintah berisiko",
+                message = "Perintah: ${risky.joinToString()}\nPerintah ini bisa menghapus atau mengubah file.",
+                confirmLabel = "Jalankan",
+                onConfirm = launch,
+            )
+        } else {
+            launch()
+        }
+    }
 
     fun requestRun() {
         val dir = cwd ?: return
@@ -263,6 +312,31 @@ fun ServicesScreen(
         }
         message?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = WsColor.Success) }
         error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = WsColor.Error) }
+
+        val anyActive = web.state == ServiceState.RUNNING || web.state == ServiceState.STARTING ||
+            api.state == ServiceState.RUNNING || api.state == ServiceState.STARTING
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(top = 4.dp)) {
+            Button(enabled = info != null && !anyActive, onClick = { requestStartAll() }) { Text("Start All") }
+            OutlinedButton(enabled = anyActive, onClick = {
+                runOrchestration {
+                    stopAllServices(projectId)
+                    "Semua layanan dihentikan."
+                }
+            }) { Text("Stop All") }
+            OutlinedButton(enabled = anyActive, onClick = {
+                runOrchestration {
+                    stopAllServices(projectId)
+                    val dir = cwd
+                    val config = RunConfig(frontend = command.trim(), backend = apiCommand.trim())
+                    startAllServices(storage, projectId, dir, info?.backend, config)
+                }
+            }) { Text("Restart All") }
+        }
+        Text(
+            "Start All menyimpan perintah yang sedang diisi ke run.json.",
+            style = MaterialTheme.typography.bodySmall,
+            color = WsColor.TextSecondary,
+        )
 
         LazyColumn(
             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
