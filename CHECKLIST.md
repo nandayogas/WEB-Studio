@@ -199,6 +199,12 @@ Belum ada atau belum terbukti:
 - [ ] CORS harus diaktifkan di kode backend.
 - [ ] Server PHP tanpa folder public ikut melayani dotfile (hanya di 127.0.0.1).
 
+## Fase 8: Database
+
+- [x] Ditulis: Database Manager SQLite (buat, uji, aktifkan, backup, pulihkan, hapus), SQLITE_PATH ke backend, situs uji `test-projects/php-sqlite`.
+- [ ] Verifikasi CI dan perangkat. Acceptance criteria belum terbukti (butuh PHP dengan pdo_sqlite).
+- [ ] Belum ada: penampil isi tabel, ekspor backup, pilihan backup selain yang terbaru.
+
 ## G. Riwayat pengiriman
 
 - 2026-12-25 (Fase 6): server statis loopback, pilihan preview, Live Preview WebView, izin INTERNET dan network security config (perbaikan Fase 5), serta unit test. Belum dikompilasi.

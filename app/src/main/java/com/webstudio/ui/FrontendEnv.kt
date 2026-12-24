@@ -5,6 +5,7 @@ import com.webstudio.env.looksSecret
 import com.webstudio.runtime.BackendLink
 import com.webstudio.runtime.RuntimeRegistry
 import com.webstudio.runtime.ServiceState
+import com.webstudio.storage.DatabaseStore
 import com.webstudio.storage.ProjectStorage
 import java.io.File
 
@@ -20,7 +21,9 @@ internal fun frontendEnv(
     val backend = findBackend(src, report) ?: return all to secrets
 
     var env = all
-    if (backend.dir.canonicalFile != dir.canonicalFile) {
+    if (backend.dir.canonicalFile == dir.canonicalFile) {
+        env = DatabaseStore(storage.projectDirectory(projectId)).inject(env)
+    } else {
         env = BackendLink.withoutBackendSecrets(env) { name, value -> looksSecret(name) || value in secrets }
     }
     val api = RuntimeRegistry.backend(projectId)

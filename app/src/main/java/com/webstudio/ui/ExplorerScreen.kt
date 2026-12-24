@@ -2,6 +2,8 @@ package com.webstudio.ui
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +59,7 @@ fun ExplorerScreen(
     onEnv: () -> Unit,
     onServices: () -> Unit,
     onPreview: () -> Unit,
+    onDatabase: () -> Unit,
 ) {
     val files = remember(storage) { ProjectFiles(storage) }
     val scope = rememberCoroutineScope()
@@ -127,7 +130,7 @@ fun ExplorerScreen(
         Text("/$path", style = MaterialTheme.typography.bodySmall, color = WsColor.Accent)
 
         Row(
-            modifier = Modifier.padding(vertical = 8.dp),
+            modifier = Modifier.padding(vertical = 8.dp).horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             OutlinedButton(onClick = { creating = NewItemKind.FILE }) { Text("+ File") }
@@ -136,6 +139,7 @@ fun ExplorerScreen(
             OutlinedButton(onClick = onEnv) { Text("Env") }
             OutlinedButton(onClick = onServices) { Text("Layanan") }
             OutlinedButton(onClick = onPreview) { Text("Pratinjau") }
+            OutlinedButton(onClick = onDatabase) { Text("Database") }
         }
 
         message?.let {

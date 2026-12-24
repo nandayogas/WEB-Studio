@@ -42,6 +42,9 @@ private object Routes {
     const val ENV = "env/{projectId}"
     const val SERVICES = "services/{projectId}"
     const val PREVIEW = "preview/{projectId}"
+    const val DATABASE = "database/{projectId}"
+
+    fun database(projectId: String) = "database/$projectId"
 
     fun env(projectId: String) = "env/$projectId"
 
@@ -134,6 +137,7 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                     onEnv = { nav.navigate(Routes.env(projectId)) },
                     onServices = { nav.navigate(Routes.services(projectId)) },
                     onPreview = { nav.navigate(Routes.preview(projectId)) },
+                    onDatabase = { nav.navigate(Routes.database(projectId)) },
                 )
             }
             composable(
@@ -175,6 +179,17 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
             ) { entry ->
                 val projectId = entry.arguments?.getString("projectId") ?: return@composable
                 PreviewScreen(
+                    projectId = projectId,
+                    storage = storage,
+                    onBack = { nav.popBackStack() },
+                )
+            }
+            composable(
+                Routes.DATABASE,
+                arguments = listOf(navArgument("projectId") { type = NavType.StringType }),
+            ) { entry ->
+                val projectId = entry.arguments?.getString("projectId") ?: return@composable
+                DatabaseScreen(
                     projectId = projectId,
                     storage = storage,
                     onBack = { nav.popBackStack() },

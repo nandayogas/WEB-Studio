@@ -43,6 +43,7 @@ import com.webstudio.runtime.RuntimeRegistry
 import com.webstudio.runtime.ServiceState
 import com.webstudio.runtime.ShellRunner
 import com.webstudio.security.AndroidKeystoreCipher
+import com.webstudio.storage.DatabaseStore
 import com.webstudio.storage.EnvStore
 import com.webstudio.storage.ProjectStorage
 import com.webstudio.ui.theme.WsColor
@@ -213,7 +214,8 @@ fun ServicesScreen(
         val launch: () -> Unit = {
             perform("Backend dijalankan.") {
                 val (env, secrets) = devEnv(storage, projectId)
-                api.start(cmd, choice.dir, env, secrets, choice.preferredPort)
+                val withDb = DatabaseStore(storage.projectDirectory(projectId)).inject(env)
+                api.start(cmd, choice.dir, withDb, secrets, choice.preferredPort)
             }
         }
         if (CommandPolicy.isRisky(cmd)) {
