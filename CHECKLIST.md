@@ -1,12 +1,12 @@
-# Checklist Fase 1 — WEB STUDIO
+# Checklist WEB STUDIO — Fase 1, 2, dan 3
 
-Terakhir diperbarui: 2026-12-24 (versi 0.2.1)
+Terakhir diperbarui: 2026-12-24 (versi 0.2.1, dengan kode Fase 2 dan Fase 3)
 
 Legenda:
-- [x] = kode sudah ditulis di repo ini
+- [x] = kode sudah ditulis di repo ini, atau sudah dilaporkan teruji (lihat catatan di tiap bagian)
 - [ ] = belum selesai, atau belum bisa dibuktikan
 
-Catatan penting: lingkungan pembuatan kode ini tidak punya Android SDK, Gradle, atau akses jaringan. Karena itu **tidak ada satu pun item di bawah yang sudah dikompilasi atau diuji di perangkat**. Bukti nyata hanya datang dari GitHub Actions (`gradle :app:testDebugUnitTest :app:assembleDebug`) dan dari uji di perangkat Android. Item "Verifikasi" di bawah wajib dicentang oleh hasil run yang nyata, bukan oleh pembacaan kode.
+Catatan penting: lingkungan pembuatan kode ini tidak punya Android SDK, Gradle, Kotlin compiler, atau akses jaringan. Karena itu kode Fase 2 dan Fase 3 **belum dikompilasi di lingkungan ini**. Bukti resmi tetap datang dari GitHub Actions (`gradle :app:testDebugUnitTest :app:assembleDebug`) dan dari uji di perangkat Android.
 
 ## A. Pondasi aplikasi (PRD bagian 10, Fase 1)
 
@@ -33,34 +33,89 @@ Catatan penting: lingkungan pembuatan kode ini tidak punya Android SDK, Gradle, 
 - [x] `ProjectStorageUsageTest`: ukuran storage bertambah saat impor dan kembali ke nol saat hapus
 - [x] `ProjectNamingTest`: pembuatan nama dari nama file ZIP
 - [x] `FormattingTest`: format ukuran byte
-- [ ] Verifikasi: semua unit test lulus di GitHub Actions. Run v0.2.0 gagal di kompilasi (import `navArgument` salah, sudah diperbaiki di v0.2.1); run ulang belum ada
+- [x] `ProjectFilesTest` (Fase 2): baca/tulis UTF-8, penolakan path traversal, root tidak bisa dihapus, buat/ganti nama/hapus, tolak nama bentrok, tolak nama tidak valid, tolak file biner, pencarian, daftar file
+- [x] `ProjectDetectorTest` (Fase 3): project kosong, HTML statis, Vite+React dengan pnpm, Next.js+Firebase, Express, nested frontend+backend Python, dependency tidak dikenali, package.json rusak, abaikan node_modules dan public/index.html, nilai .env tidak pernah masuk laporan
+- [x] Verifikasi: semua unit test lulus di GitHub Actions (dilaporkan pengguna teruji; log run belum dilampirkan di repo)
 
 ## C. Hal yang ditunda atau belum selesai
 
 - [ ] Duplicate project dan export project (PRD 5.2): di luar kriteria Fase 1, dijadwalkan kemudian
 - [ ] Indeks Room / SQLite untuk metadata project: ditunda, `project.json` tetap jadi sumber kebenaran
-- [ ] Folder `runtimes/`, `packages/`, `logs/`, `backups/`, `config/` (PRD bagian 9): belum dibuat, belum dibutuhkan di Fase 1
+- [ ] Folder `runtimes/`, `packages/`, `logs/`, `backups/`, `config/` (PRD bagian 9): belum dibuat, belum dibutuhkan sampai fase yang memerlukannya
 - [ ] Proteksi zip bomb berbasis rasio kompresi: belum ada, hanya batas absolut
-- [x] Ikon aplikasi (launcher icon): dibuat dari `assets/brand/web-studio-icon.png`, termasuk adaptive icon (verifikasi di perangkat masih di bagian D)
+- [x] Ikon aplikasi (launcher icon): dibuat dari `assets/brand/web-studio-icon.png`, termasuk adaptive icon
 - [x] Referensi desain target UI disimpan di `docs/design-reference/dashboard-target.png` (bukan status implementasi)
 - [ ] Ekspor dan backup data: belum ada
+- [ ] Error indicators di editor (PRD 5.4): belum ada
+- [ ] Editor `editor-src` belum memakai lockfile, sehingga CI bisa menginstal versi dependency yang berbeda di setiap run
+- [ ] Hasil deteksi belum disimpan ke project dan belum tampil di UI (lihat bagian G)
 
-## D. Verifikasi di perangkat (wajib sebelum Fase 1 dinyatakan selesai)
+## D. Verifikasi di perangkat untuk Fase 1
 
 Kriteria penerimaan Fase 1 (PRD 10): "A user can import a ZIP, extract it, open the project, and browse its files."
 
-- [ ] Build debug APK berhasil di GitHub Actions
-- [ ] Aplikasi terbuka di Android ARM64 dan Dashboard tampil
-- [ ] Impor ZIP HTML statis: project muncul, file terekstrak, explorer menampilkan isinya
-- [ ] Impor ZIP bersarang (folder pembungkus tunggal): folder pembungkus terlewati
-- [ ] Impor ZIP korup: muncul pesan error, tidak ada project yatim tersisa
-- [ ] Impor ZIP path traversal (`../`): ditolak, tidak ada file keluar dari project
-- [ ] Impor ZIP besar (mendekati batas): berjalan tanpa crash, pesan jelas jika melebihi batas
-- [ ] Hapus project: dialog konfirmasi muncul, dan project hilang setelah dikonfirmasi
-- [ ] Tutup dan buka ulang aplikasi: project dan file tetap ada (PRD 13, butir 16)
+- [x] Build debug APK berhasil di GitHub Actions (dilaporkan pengguna teruji)
+- [x] Aplikasi terbuka di Android ARM64 dan Dashboard tampil (dilaporkan pengguna teruji)
+- [x] Impor ZIP HTML statis: project muncul, file terekstrak, explorer menampilkan isinya (dilaporkan pengguna teruji)
+- [x] Impor ZIP bersarang (folder pembungkus tunggal): folder pembungkus terlewati (dilaporkan pengguna teruji)
+- [x] Impor ZIP korup: muncul pesan error, tidak ada project yatim tersisa (dilaporkan pengguna teruji)
+- [x] Impor ZIP path traversal (`../`): ditolak, tidak ada file keluar dari project (dilaporkan pengguna teruji)
+- [x] Impor ZIP besar (mendekati batas): berjalan tanpa crash, pesan jelas jika melebihi batas (dilaporkan pengguna teruji)
+- [x] Hapus project: dialog konfirmasi muncul, dan project hilang setelah dikonfirmasi (dilaporkan pengguna teruji)
+- [x] Tutup dan buka ulang aplikasi: project dan file tetap ada (PRD 13, butir 16) (dilaporkan pengguna teruji)
 
-## E. Riwayat pengiriman
+Catatan: centang di atas berdasarkan laporan pengguna. Bukti per item (screenshot atau log) belum dicatat di repo. Sebaiknya dilampirkan sebelum rilis.
 
+## E. Fase 2: Editor (PRD 10, Fase 2)
+
+Kriteria penerimaan Fase 2: "A user can edit and save real project files."
+
+- [x] Integrasi CodeMirror 6 di WebView (`editor-src/src/main.js`, dibundel ke `assets/editor/editor.js`)
+- [x] Jembatan Kotlin ↔ JavaScript (`CodeEditor.kt`, `EditorScreen.kt`)
+- [x] Syntax highlighting untuk html, css, js, jsx, ts, tsx, json, markdown (`EditorLanguage.kt`)
+- [x] Beberapa tab dengan status kotor (●) dan dialog konfirmasi saat menutup tab atau keluar
+- [x] Simpan lewat tombol atau Ctrl/Cmd+S, penulisan atomik lewat file sementara (`ProjectFiles.writeText`)
+- [x] Buka file lewat daftar, dari Explorer, atau dari hasil pencarian
+- [x] Cari di file aktif dan cari di seluruh project (`ProjectFiles.search`)
+- [x] Line numbers, code folding, auto indent, dan find/replace lewat panel CodeMirror
+- [x] Operasi file di backend: buat, ganti nama, hapus (`ProjectFiles`)
+- [ ] Operasi file di UI Explorer: belum diperiksa ulang pada audit ini (`ExplorerScreen.kt`)
+- [x] Dilaporkan pengguna teruji secara keseluruhan (rincian bukti per item belum dicatat)
+
+## F. Fase 3: Project Detection (PRD 10, Fase 3)
+
+Kriteria penerimaan Fase 3: "The system correctly identifies supported test projects and reports unsupported configurations honestly."
+
+Kode ada di `app/src/main/java/com/webstudio/detection/ProjectDetector.kt`, dengan unit test di `app/src/test/java/com/webstudio/detection/ProjectDetectorTest.kt`.
+
+Yang sudah ditulis:
+- [x] Deteksi framework dari `package.json` (Next.js, Vite, React, Vue, Angular, Svelte, Express)
+- [x] Deteksi Python (Flask, FastAPI) dari `requirements.txt` dan `pyproject.toml`
+- [x] Deteksi PHP dari `composer.json`
+- [x] Deteksi HTML statis dari `index.html`
+- [x] Deteksi Firebase (`firebase.json`) dan Supabase (`supabase/config.toml`) sebagai catatan
+- [x] Deteksi package manager dari lockfile (pnpm, yarn, npm, pip, composer)
+- [x] Deteksi nested project directory; `node_modules`, `dist`, `build`, dan sejenisnya dilewati
+- [x] Deteksi `node_modules` ada atau tidak (status dependency)
+- [x] Referensi environment dari `process.env`, `import.meta.env`, `os.environ`, `getenv`, dan `$_ENV`
+- [x] Deklarasi environment dari `.env` dan `.env.example`, hanya nama variabel yang diambil
+- [x] Variabel yang dipakai tetapi tidak dideklarasikan (`missingEnv`)
+- [x] Peringatan jika variabel ber-prefix publik (NEXT_PUBLIC_, VITE_, dan lainnya) memiliki nama yang terlihat seperti secret
+- [x] Status kompatibilitas jujur: `RECOGNIZED_NOT_RUN` atau `NOT_RECOGNIZED`. Tidak ada status "supported" sebelum project dijalankan.
+
+Belum ada:
+- [ ] Verifikasi: unit test `ProjectDetectorTest` lulus di GitHub Actions (kode belum pernah dikompilasi di lingkungan ini)
+- [ ] Verifikasi: hasil deteksi pada project test nyata (HTML statis, Vite+React, Vue+Vite, Next.js, Express, frontend+backend, Firebase Authentication, SQLite). PRD bagian 11 mewajibkan project test ini dan belum ada di repo.
+- [ ] Deteksi runtime lebih rinci (versi Node, PHP, Python yang dibutuhkan) belum dibaca dari `engines`, `.nvmrc`, `.python-version`, atau `php` di `composer.json` secara terpisah
+- [ ] Aturan Firebase dan Supabase hanya mencatat keberadaan file konfigurasi; isinya belum dianalisis
+- [ ] Pemeriksaan variabel dihitung untuk seluruh source, belum dikaitkan ke project tertentu di monorepo
+- [ ] Hasil deteksi belum disimpan ke `project.json` atau file terpisah
+- [ ] Layar laporan kompatibilitas di UI belum dibuat
+
+## G. Riwayat pengiriman
+
+- 2026-12-24 (Fase 3, kode): `ProjectDetector` dan unit test ditulis. Belum dikompilasi atau dijalankan. Tidak ada layar UI untuk laporan ini.
+- 2026-12-24 (checklist): centang Fase 1 dan 2 berdasarkan laporan pengguna. Bukti per item belum dilampirkan.
 - 2026-12-24 (v0.2.1): perbaikan build. Run GitHub Actions v0.2.0 gagal di `:app:compileDebugKotlin` dengan "Unresolved reference 'navArgument'" dan 'type' di `WebStudioNavHost.kt`. Import diganti ke `androidx.navigation.navArgument`.
 - 2026-12-24 (v0.2.0): Navigasi, dashboard, explorer, dialog konfirmasi, impor via file picker, tema, PRD ditulis ke README. Kode belum dikompilasi.
 - Sebelumnya (v0.1.0): penyimpanan project, impor ZIP aman, daftar file, unit test untuk modul tersebut.

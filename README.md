@@ -1,6 +1,6 @@
 # WEB STUDIO
 
-Status: **Fase 1 (Fondasi) — dilanjutkan.** Kode navigasi, dashboard, file explorer, dan dialog konfirmasi sudah ditulis di versi 0.2.0. Kode ini **belum dikompilasi dan belum diuji di perangkat** karena lingkungan pembuatannya tidak memiliki Android SDK maupun akses jaringan. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
+Status: **Fase 3 (Project Detection) — kode dan unit test ditulis, belum dikompilasi.** Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
 
 ## Cara menjalankan
 
@@ -22,6 +22,9 @@ Pada setiap push ke `main`, GitHub Actions (`.github/workflows/build.yml`) menja
 - `ui/theme/Theme.kt`: palet warna dari PRD 7.2.
 - `importer/ZipImporter.kt`, `importer/PathGuard.kt`: impor ZIP yang aman.
 - `storage/ProjectStorage.kt`: buat, daftar, ganti nama, hapus, impor, dan daftar file project.
+- `storage/ProjectFiles.kt`: baca, tulis, buat, ganti nama, hapus, daftar, dan cari file di source (Fase 2).
+- `editor/` dan `editor-src/`: CodeMirror 6 di WebView (Fase 2).
+- `detection/ProjectDetector.kt`: deteksi framework, runtime, package manager, dan referensi environment (Fase 3). Murni JVM.
 
 ## Ikon dan referensi desain
 
