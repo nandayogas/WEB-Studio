@@ -236,6 +236,7 @@ fun PreviewScreen(
             OutlinedButton(enabled = target != null, onClick = {
                 target?.let { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(it))) }
             }) { Text("Buka di browser") }
+            OutlinedButton(onClick = {}, enabled = false) { Text("Layar penuh (belum tersedia)") }
             if (choice is PreviewChoice.DevServer) {
                 OutlinedButton(
                     enabled = web.state == ServiceState.RUNNING || web.state == ServiceState.STARTING,
@@ -243,6 +244,15 @@ fun PreviewScreen(
                 ) { Text("Hentikan") }
             }
         }
+
+        Text(
+            "Alamat: ${target ?: "belum ada halaman"}",
+            style = MaterialTheme.typography.bodySmall,
+            color = WsColor.Accent,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 6.dp),
+        )
 
         val statusLine = when (choice) {
             is PreviewChoice.Static -> "Server statis: ${if (target != null) "berjalan" else "memulai"}"

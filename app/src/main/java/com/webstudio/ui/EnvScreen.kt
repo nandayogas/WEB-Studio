@@ -162,6 +162,13 @@ fun EnvScreen(
             color = WsColor.TextSecondary,
         )
 
+        Text(
+            "Profil aktif: ${kind.label}",
+            style = MaterialTheme.typography.bodySmall,
+            color = WsColor.Success,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+
         Row(
             modifier = Modifier.padding(vertical = 8.dp).horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -202,7 +209,7 @@ fun EnvScreen(
                 Text("Belum ada variabel di profil ${kind.label}.", color = WsColor.TextSecondary)
             }
 
-            vars.forEach { v ->
+            val renderVar: @Composable (EnvVar) -> Unit = { v ->
                 val isRevealed = v.name in revealed
                 WsPanel(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(10.dp)) {
@@ -239,6 +246,13 @@ fun EnvScreen(
                         }
                     }
                 }
+            }
+
+            val (secretVars, plainVars) = vars.partition { it.secret }
+            plainVars.forEach { renderVar(it) }
+            if (secretVars.isNotEmpty()) {
+                SectionTitle("Secrets")
+                secretVars.forEach { renderVar(it) }
             }
 
             if (checks.isNotEmpty()) {
