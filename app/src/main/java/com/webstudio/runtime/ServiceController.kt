@@ -62,7 +62,7 @@ class ServiceController(
         }
 
         process = started
-        logs.add(name, LogLevel.INFO, "Menjalankan: $command (PORT=$chosenPort)")
+        logs.add(name, LogLevel.INFO, "Menjalankan: ${EnvMasking.redact(command, secrets)} (PORT=$chosenPort)")
         pump(started.inputStream, LogLevel.INFO, secrets)
         pump(started.errorStream, LogLevel.WARN, secrets)
         return chosenPort
