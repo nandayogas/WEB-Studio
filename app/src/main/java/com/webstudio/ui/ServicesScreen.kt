@@ -191,7 +191,7 @@ fun ServicesScreen(
         val cmd = command.trim()
         val launch: () -> Unit = {
             perform("Perintah dijalankan.") {
-                val (env, secrets) = devEnv(storage, projectId)
+                val (env, secrets) = frontendEnv(storage, projectId, dir)
                 web.start(cmd, dir, env, secrets)
             }
         }
@@ -287,6 +287,13 @@ fun ServicesScreen(
                         Text("Status: ${webState.label}", color = statusColor(webState))
                         Text("Port: ${web.port ?: "-"}", color = WsColor.TextSecondary)
                         Text("Folder: ${cwd?.name ?: "-"}", color = WsColor.TextSecondary)
+                        if (info?.backend != null) {
+                            Text(
+                                "Jalankan backend dulu. URL API dipasang saat frontend dimulai.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = WsColor.TextSecondary,
+                            )
+                        }
                         OutlinedTextField(
                             value = command,
                             onValueChange = { command = it },

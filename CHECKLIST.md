@@ -191,6 +191,14 @@ Belum ada atau belum terbukti:
 - [ ] Koneksi ke backend (Fase 7) belum ada.
 - [ ] Pemisahan env frontend dan backend (PRD 5.6) belum ada. Semua variabel Development disuntikkan ke satu proses.
 
+## Fase 7: Backend Development
+
+- [x] Ditulis: perintah backend Express, Flask, FastAPI, PHP; panel Backend; URL API dan env untuk frontend.
+- [ ] Verifikasi CI dan perangkat. Acceptance criteria belum terbukti.
+- [ ] Butuh node/python3/php yang bisa diakses aplikasi.
+- [ ] CORS harus diaktifkan di kode backend.
+- [ ] Server PHP tanpa folder public ikut melayani dotfile (hanya di 127.0.0.1).
+
 ## G. Riwayat pengiriman
 
 - 2026-12-25 (Fase 6): server statis loopback, pilihan preview, Live Preview WebView, izin INTERNET dan network security config (perbaikan Fase 5), serta unit test. Belum dikompilasi.

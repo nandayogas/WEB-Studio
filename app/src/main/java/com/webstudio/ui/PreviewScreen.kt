@@ -181,7 +181,7 @@ fun PreviewScreen(
                 } else {
                     withContext(Dispatchers.IO) {
                         runCatching {
-                            val (env, secrets) = devEnv(storage, projectId)
+                            val (env, secrets) = frontendEnv(storage, projectId, p.dir)
                             web.start(choice.command, p.dir, env, secrets)
                         }
                     }.onFailure { error = it.message ?: "Dev server gagal dijalankan." }
