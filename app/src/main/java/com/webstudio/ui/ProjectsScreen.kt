@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -59,11 +58,11 @@ fun ProjectsScreen(
                 item { Text("Belum ada project.", color = WsColor.TextSecondary) }
             }
             items(state.projects, key = { it.id }) { project ->
-                Card(
-                    onClick = { onOpen(project) },
+                WsPanel(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    onClick = { onOpen(project) },
                 ) {
-                    Column(Modifier.padding(12.dp)) {
+                    Column {
                         Text(project.name, style = MaterialTheme.typography.titleSmall, color = WsColor.TextPrimary)
                         Text(
                             "ID ${project.id.take(8)}",

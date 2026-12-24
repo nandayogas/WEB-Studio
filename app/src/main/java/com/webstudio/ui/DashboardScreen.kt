@@ -1,6 +1,10 @@
 package com.webstudio.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,7 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import com.webstudio.R
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -40,10 +44,13 @@ fun DashboardScreen(
             item { LinearProgressIndicator(modifier = Modifier.fillMaxWidth()) }
         }
         item {
-            Text("WEB STUDIO", style = MaterialTheme.typography.headlineMedium, color = WsColor.TextPrimary)
-        }
-        item {
-            Text("BUILD. TEST. PERFECT.", style = MaterialTheme.typography.labelMedium, color = WsColor.Accent)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.ws_logo), contentDescription = null, Modifier.size(52.dp))
+                Column(Modifier.padding(start = 12.dp)) {
+                    Text("WEB STUDIO", style = MaterialTheme.typography.headlineSmall, color = WsColor.TextPrimary)
+                    Text("Build • Test • Perfect", style = MaterialTheme.typography.bodySmall, color = WsColor.TextSecondary)
+                }
+            }
         }
 
         item { SectionTitle("Ringkasan") }
@@ -80,18 +87,14 @@ fun DashboardScreen(
             }
         }
         items(state.projects.take(5), key = { it.id }) { project ->
-            Card(
-                onClick = { onOpenProject(project) },
+            WsPanel(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                onClick = { onOpenProject(project) },
             ) {
-                Column(Modifier.padding(12.dp)) {
+                Column {
                     Text(project.name, style = MaterialTheme.typography.titleSmall, color = WsColor.TextPrimary)
                     project.importedFrom?.let {
-                        Text(
-                            "Diimpor dari $it",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = WsColor.TextSecondary,
-                        )
+                        Text("Diimpor dari $it", style = MaterialTheme.typography.bodySmall, color = WsColor.TextSecondary)
                     }
                 }
             }

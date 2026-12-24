@@ -1,10 +1,14 @@
 package com.webstudio.ui
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -21,21 +25,32 @@ import com.webstudio.ui.theme.WsColor
 @Composable
 fun SectionTitle(text: String) {
     Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelLarge,
-        color = WsColor.Accent,
-        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
+        text = text,
+        style = MaterialTheme.typography.titleMedium,
+        color = WsColor.TextPrimary,
+        modifier = Modifier.padding(top = 20.dp, bottom = 8.dp),
     )
+}
+
+/** Panel gelap bergaris tepi, mengikuti desain target. */
+@Composable
+fun WsPanel(modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, content: @Composable () -> Unit) {
+    val click = if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
+    Box(
+        modifier
+            .clip(RoundedCornerShape(12.dp))
+            .background(WsColor.Panel)
+            .border(1.dp, WsColor.Border, RoundedCornerShape(12.dp))
+            .then(click)
+            .padding(12.dp),
+    ) { content() }
 }
 
 @Composable
 fun StatCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Card(
-        modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = WsColor.Panel),
-    ) {
-        Column(Modifier.padding(12.dp)) {
-            Text(value, style = MaterialTheme.typography.titleLarge, color = WsColor.TextPrimary)
+    WsPanel(modifier) {
+        Column {
+            Text(value, style = MaterialTheme.typography.titleLarge, color = WsColor.Accent)
             Text(label, style = MaterialTheme.typography.bodySmall, color = WsColor.TextSecondary)
         }
     }

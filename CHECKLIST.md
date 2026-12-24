@@ -41,7 +41,8 @@ Catatan penting: lingkungan pembuatan kode ini tidak punya Android SDK, Gradle, 
 - [ ] Indeks Room / SQLite untuk metadata project: ditunda, `project.json` tetap jadi sumber kebenaran
 - [ ] Folder `runtimes/`, `packages/`, `logs/`, `backups/`, `config/` (PRD bagian 9): belum dibuat, belum dibutuhkan di Fase 1
 - [ ] Proteksi zip bomb berbasis rasio kompresi: belum ada, hanya batas absolut
-- [ ] Ikon aplikasi (launcher icon): belum dibuat
+- [x] Ikon aplikasi (launcher icon): dibuat dari `assets/brand/web-studio-icon.png`, termasuk adaptive icon (verifikasi di perangkat masih di bagian D)
+- [x] Referensi desain target UI disimpan di `docs/design-reference/dashboard-target.png` (bukan status implementasi)
 - [ ] Ekspor dan backup data: belum ada
 
 ## D. Verifikasi di perangkat (wajib sebelum Fase 1 dinyatakan selesai)
