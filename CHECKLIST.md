@@ -1,6 +1,6 @@
 # Checklist Fase 1 — WEB STUDIO
 
-Terakhir diperbarui: 2026-12-24 (versi 0.2.0)
+Terakhir diperbarui: 2026-12-24 (versi 0.2.1)
 
 Legenda:
 - [x] = kode sudah ditulis di repo ini
@@ -33,7 +33,7 @@ Catatan penting: lingkungan pembuatan kode ini tidak punya Android SDK, Gradle, 
 - [x] `ProjectStorageUsageTest`: ukuran storage bertambah saat impor dan kembali ke nol saat hapus
 - [x] `ProjectNamingTest`: pembuatan nama dari nama file ZIP
 - [x] `FormattingTest`: format ukuran byte
-- [ ] Verifikasi: semua unit test lulus di GitHub Actions (belum dijalankan; lihat catatan di atas)
+- [ ] Verifikasi: semua unit test lulus di GitHub Actions. Run v0.2.0 gagal di kompilasi (import `navArgument` salah, sudah diperbaiki di v0.2.1); run ulang belum ada
 
 ## C. Hal yang ditunda atau belum selesai
 
@@ -60,5 +60,6 @@ Kriteria penerimaan Fase 1 (PRD 10): "A user can import a ZIP, extract it, open 
 
 ## E. Riwayat pengiriman
 
+- 2026-12-24 (v0.2.1): perbaikan build. Run GitHub Actions v0.2.0 gagal di `:app:compileDebugKotlin` dengan "Unresolved reference 'navArgument'" dan 'type' di `WebStudioNavHost.kt`. Import diganti ke `androidx.navigation.navArgument`.
 - 2026-12-24 (v0.2.0): Navigasi, dashboard, explorer, dialog konfirmasi, impor via file picker, tema, PRD ditulis ke README. Kode belum dikompilasi.
 - Sebelumnya (v0.1.0): penyimpanan project, impor ZIP aman, daftar file, unit test untuk modul tersebut.
