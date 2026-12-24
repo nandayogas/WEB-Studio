@@ -1,6 +1,6 @@
 # WEB STUDIO
 
-Status: **Fase 5 (Runtime Engine) — kode dan unit test ditulis, belum dikompilasi.** Fase 3 dan 4 juga belum dikompilasi. Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
+Status: **Fase 6 (Frontend dan Live Preview) — kode dan unit test ditulis, belum dikompilasi.** Fase 3 sampai 5 juga belum dikompilasi. Fase 1 dilaporkan teruji oleh pengguna. Fase 2 (editor) sudah ada di kode. Checklist lengkap ada di [CHECKLIST.md](CHECKLIST.md).
 
 ## Cara menjalankan
 
@@ -26,6 +26,7 @@ Pada setiap push ke `main`, GitHub Actions (`.github/workflows/build.yml`) menja
 - `editor/` dan `editor-src/`: CodeMirror 6 di WebView (Fase 2).
 - `runtime/`: kontroler proses, log, port, probe runtime, kebijakan perintah, dan rencana instalasi dependency (Fase 5).
 - `ui/ServicesScreen.kt`: layar Layanan (Fase 5).
+- `preview/`: server statis loopback dan pemilihan preview (Fase 6). `ui/PreviewScreen.kt`: Live Preview dengan WebView (Fase 6).
 - `detection/ProjectDetector.kt`: deteksi framework, runtime, package manager, dan referensi environment (Fase 3). Murni JVM.
 
 ## Ikon dan referensi desain

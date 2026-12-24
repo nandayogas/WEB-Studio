@@ -56,6 +56,7 @@ fun ExplorerScreen(
     onDetect: () -> Unit,
     onEnv: () -> Unit,
     onServices: () -> Unit,
+    onPreview: () -> Unit,
 ) {
     val files = remember(storage) { ProjectFiles(storage) }
     val scope = rememberCoroutineScope()
@@ -134,6 +135,7 @@ fun ExplorerScreen(
             OutlinedButton(onClick = onDetect) { Text("Deteksi") }
             OutlinedButton(onClick = onEnv) { Text("Env") }
             OutlinedButton(onClick = onServices) { Text("Layanan") }
+            OutlinedButton(onClick = onPreview) { Text("Pratinjau") }
         }
 
         message?.let {

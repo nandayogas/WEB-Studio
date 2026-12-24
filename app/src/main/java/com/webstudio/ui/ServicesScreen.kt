@@ -73,7 +73,7 @@ private data class ConfirmAction(
 private val TIME_FORMAT = SimpleDateFormat("HH:mm:ss", Locale.US)
 
 /** Env profil Development dan daftar nilai rahasia untuk disensor. Variabel yang tidak terbaca dilewati. */
-private fun devEnv(storage: ProjectStorage, projectId: String): Pair<Map<String, String>, List<String>> {
+internal fun devEnv(storage: ProjectStorage, projectId: String): Pair<Map<String, String>, List<String>> {
     val profile = EnvStore(storage, AndroidKeystoreCipher()).load(projectId).getValue(EnvProfileKind.DEVELOPMENT)
     val readable: List<EnvVar> = profile.vars.filterNot { it.unreadable }
     val env = readable.associate { it.name to it.value }

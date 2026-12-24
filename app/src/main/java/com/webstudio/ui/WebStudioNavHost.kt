@@ -41,10 +41,13 @@ private object Routes {
     const val DETECT = "detect/{projectId}"
     const val ENV = "env/{projectId}"
     const val SERVICES = "services/{projectId}"
+    const val PREVIEW = "preview/{projectId}"
 
     fun env(projectId: String) = "env/$projectId"
 
     fun services(projectId: String) = "services/$projectId"
+
+    fun preview(projectId: String) = "preview/$projectId"
 
     fun detect(projectId: String) = "detect/$projectId"
 
@@ -130,6 +133,7 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
                     onDetect = { nav.navigate(Routes.detect(projectId)) },
                     onEnv = { nav.navigate(Routes.env(projectId)) },
                     onServices = { nav.navigate(Routes.services(projectId)) },
+                    onPreview = { nav.navigate(Routes.preview(projectId)) },
                 )
             }
             composable(
@@ -160,6 +164,17 @@ fun WebStudioNavHost(vm: ProjectsViewModel = viewModel()) {
             ) { entry ->
                 val projectId = entry.arguments?.getString("projectId") ?: return@composable
                 ServicesScreen(
+                    projectId = projectId,
+                    storage = storage,
+                    onBack = { nav.popBackStack() },
+                )
+            }
+            composable(
+                Routes.PREVIEW,
+                arguments = listOf(navArgument("projectId") { type = NavType.StringType }),
+            ) { entry ->
+                val projectId = entry.arguments?.getString("projectId") ?: return@composable
+                PreviewScreen(
                     projectId = projectId,
                     storage = storage,
                     onBack = { nav.popBackStack() },

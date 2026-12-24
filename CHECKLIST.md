@@ -164,8 +164,36 @@ Belum ada atau belum terbukti:
 - [ ] Pemisahan env frontend dan backend (PRD 5.6) belum ada: semua variabel Development disuntikkan ke satu proses.
 - [ ] Live Preview (Fase 6) belum ada.
 
+## I. Fase 6: Frontend Development dan Live Preview (PRD 10, Fase 6)
+
+Kriteria penerimaan Fase 6: "A verified frontend project starts and loads in the embedded browser."
+
+Yang sudah ditulis:
+- [x] Perbaikan dari Fase 5: izin `INTERNET` ditambahkan ke manifest. Sebelumnya `npm install` dan WebView tidak bisa mengakses jaringan.
+- [x] Cleartext HTTP hanya untuk loopback (`res/xml/network_security_config.xml`). Di Android, `http://127.0.0.1` tanpa ini diblokir.
+- [x] Server statis (`preview/StaticServer.kt`): hanya GET dan HEAD, hanya 127.0.0.1, tolak `..` dan versi ter-encode, tolak symlink yang keluar dari project, file yang namanya diawali titik (misalnya `.env`) tidak dilayani, tidak ada daftar folder.
+- [x] Pilihan preview (`preview/PreviewPlan.kt`): project statis memakai server statis. Frontend dengan script `dev` memakai dev server. Project yang tidak bisa dipratinjau mendapat alasan yang jujur.
+- [x] Vite dan Next.js diberi argumen port dari variabel `PORT`, karena keduanya tidak membacanya secara otomatis.
+- [x] Live Preview (`ui/PreviewScreen.kt`) memakai WebView. Halaman dimuat hanya setelah dev server berstatus RUNNING dari proses nyata. Tautan ke host lain dibuka di browser luar. `allowFileAccess` dimatikan.
+- [x] Mode Desktop, Tablet (768dp), dan Mobile (390dp). Tombol muat ulang dan buka di browser.
+- [x] Error dari runtime ditampilkan dari log (level ERROR, tiga terakhir).
+- [x] Rute navigasi dan tombol "Pratinjau" di Explorer.
+- [x] Unit test: `StaticServerTest` (menjalankan server sungguhan dan menguji traversal, symlink, dotfile, metode, dan HEAD), `PreviewPlanTest`.
+
+Belum ada atau belum terbukti:
+- [ ] Verifikasi CI: kode Fase 6 belum dikompilasi di lingkungan pembuatan.
+- [ ] Verifikasi di perangkat: halaman statis dan Vite/React dimuat di WebView. Acceptance criteria Fase 6 belum terbukti.
+- [ ] React, Vue, dan frontend lain membutuhkan Node di perangkat. Itu belum tersedia (lihat Fase 5).
+- [ ] Framework selain Vite dan Next.js (Vue, Angular, Svelte) belum punya argumen port. Port yang dialokasikan mungkin tidak pernah aktif, sehingga status tertahan di STARTING. Pesan "Menunggu port aktif" sudah ditampilkan.
+- [ ] Hot reload (WebSocket Vite) belum diuji.
+- [ ] Server statis membaca seluruh file ke memori. Untuk file besar ini tidak ideal.
+- [ ] Hanya satu halaman pratinjau. Tidak ada devtools dan tidak ada riwayat navigasi.
+- [ ] Koneksi ke backend (Fase 7) belum ada.
+- [ ] Pemisahan env frontend dan backend (PRD 5.6) belum ada. Semua variabel Development disuntikkan ke satu proses.
+
 ## G. Riwayat pengiriman
 
+- 2026-12-25 (Fase 6): server statis loopback, pilihan preview, Live Preview WebView, izin INTERNET dan network security config (perbaikan Fase 5), serta unit test. Belum dikompilasi.
 - 2026-12-25 (Fase 5): inti runtime (log, port, probe, kontroler proses), layar Layanan, instalasi dependency dengan konfirmasi, dan unit test. Belum dikompilasi.
 - 2026-12-25 (Fase 4, lanjutan): penanganan kunci Keystore hilang, impor .env lewat file picker, perbaikan parser komentar setelah nilai kutip, dan test baru. Belum dikompilasi.
 - 2026-12-24 (Fase 4): env profil, .env, masking, Environment Assistant, enkripsi Keystore, layar Environment, dan unit test ditulis. Belum dikompilasi.
