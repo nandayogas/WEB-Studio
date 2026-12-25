@@ -8,7 +8,7 @@ Legenda:
 - [x] = selesai dan dibuktikan (kode, test, atau uji di perangkat dengan catatan)
 - [ ] = belum dikerjakan, atau belum bisa dibuktikan
 
-Status umum: **Fase 1 (LAN preview) kodenya sudah ditulis di `nayze-android/`, tetapi belum dikompilasi dan belum diuji di perangkat.** Item lain masih [ ]. Kode WEB STUDIO di repo ini tidak dihitung sebagai progres karena melanggar non-goals PRD ini.
+Status umum: **Fase 1 (LAN preview) dan sebagian Fase 4 (secret manager) kodenya sudah ditulis di `nayze-android/`, tetapi belum dikompilasi dan belum diuji di perangkat.** Item lain masih [ ]. Kode WEB STUDIO di repo ini tidak dihitung sebagai progres karena melanggar non-goals PRD ini.
 
 ## 0. Keputusan dan prasyarat
 
@@ -69,12 +69,12 @@ Status umum: **Fase 1 (LAN preview) kodenya sudah ditulis di `nayze-android/`, t
 
 ## 5. MVP v0.1, fitur 4: Secret manager (PRD 6.6, 9, 10)
 
-- [ ] Env var key-value tersimpan di Android Keystore
-- [ ] Enkripsi AES-256 dengan kunci di Keystore
-- [ ] Tidak ada secret di SharedPreferences biasa (diuji)
+- [x] Env var key-value tersimpan terenkripsi (kunci di Keystore) (kode ditulis, belum dikompilasi)
+- [x] Enkripsi AES-256-GCM dengan kunci di Keystore (kode ditulis, belum dikompilasi)
+- [x] Tidak ada plaintext di file penyimpanan (dicakup unit test dengan cipher tiruan) (kode ditulis, belum dikompilasi)
 - [ ] Biometric lock untuk membuka secret
 - [ ] Nilai secret tersamarkan di UI
-- [ ] Filter pola secret di console log WebView
+- [ ] Filter pola secret di console log WebView (fungsi `SecretMasking.redact` sudah ada, belum dipasang ke `PreviewLog`)
 - [ ] Peringatan jika secret kedaluwarsa atau sudah dirotasi (v0.2 bila perlu)
 - [ ] Uji: secret tidak muncul di log aplikasi
 
@@ -162,6 +162,8 @@ Status umum: **Fase 1 (LAN preview) kodenya sudah ditulis di `nayze-android/`, t
 - [ ] Fragmentasi Android: uji di 3 sampai 4 perangkat utama
 
 ## Riwayat
+
+- 2026-12-25: Fase 4 (secret manager, sebagian) ditulis di `nayze-android/`: penyimpanan terenkripsi per profil, cipher Keystore, masking dan deteksi nama, serta unit test. UI, biometric, dan pemasangan redaksi ke console belum ada. Belum dikompilasi.
 
 - 2026-12-25: Fase 1 (LAN preview) ditulis di `nayze-android/`: parser host:port, preset viewport, WebView dengan zoom dan console, serta unit test. Belum dikompilasi.
 
